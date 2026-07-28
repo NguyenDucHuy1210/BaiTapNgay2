@@ -1,16 +1,39 @@
-students_score = [
-    {"name": "An", "gpa": 7.5},
-    {"name": "Bình", "gpa": 6.2},
-    {"name": "Cường", "gpa": 4.8},
-    {"name": "Dũng", "gpa": 8.0}
+orders = [
+    {"id": "DH01", "name": "iPhone 15 Pro Max", "price": 32000000},
+    {"id": "DH02", "name": "Tai nghe AirPods Pro", "price": 5500000},
+    {"id": "DH03", "name": "MacBook Pro M3 Max", "price": 65000000},
+    {"id": "DH04", "name": "Chuot khong day", "price": 450000},
+    {"id": "DH05", "name": "Samsung Galaxy S24", "price": 22000000}
 ]
 
-# TODO1: Khởi tạo cờ all_passed ban đầu là True
-all_passed = True
+total_revenue = 0
+vip_count = 0
+is_suspicious = False
 
-# TODO2: Duyệt danh sách, nếu phát hiện gpa < 5.0 thì đổi cờ thành False
-for s in students_score:
-    if s["gpa"] < 5.0:
-        all_passed = False
+max_order = orders[0]
+min_order = orders[0]
 
-print("Tất cả sinh viên đều qua môn:", all_passed)
+for order in orders:
+    total_revenue += order["price"]
+
+    if order["price"] >= 15000000:
+        vip_count += 1
+
+    if order["price"] > max_order["price"]:
+        max_order = order
+
+    if order["price"] < min_order["price"]:
+        min_order = order
+
+    if order["price"] > 50000000:
+        is_suspicious = True
+
+print(f"Tong doanh thu: {total_revenue:,} VND")
+print(f"So don hang VIP (>= 15tr): {vip_count} don")
+print(f"Don hang gia tri CAO NHAT: {max_order['id']} - {max_order['name']} ({max_order['price']:,} VND)")
+print(f"Don hang gia tri THAP NHAT: {min_order['id']} - {min_order['name']} ({min_order['price']:,} VND)")
+
+if is_suspicious:
+    print(f"CANH BAO RUI RO: Phat hien don {max_order['id']} co gia tri {max_order['price']:,} VND > 50tr!")
+
+print(f"KET LUAN CAM CO: Co is_suspicious = {is_suspicious}")
